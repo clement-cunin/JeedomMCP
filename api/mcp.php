@@ -1107,6 +1107,9 @@ function tool_device_update(int $equipment_id, array $args): array {
 
 function tool_devices_states(?array $equipment_ids, ?array $categories, ?array $room_ids): array {
     acl_check('devices', 'read');
+    $equipment_ids = !empty($equipment_ids) ? $equipment_ids : null;
+    $categories = !empty($categories) ? $categories : null;
+    $room_ids = !empty($room_ids) ? $room_ids : null;
     if ($equipment_ids === null && $categories === null && $room_ids === null) {
         throw new Exception('Provide at least one of: equipment_ids, categories, room_ids');
     }

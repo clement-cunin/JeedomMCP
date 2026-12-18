@@ -226,7 +226,7 @@ Lightweight bulk refresh tool. Returns only the current state for a set of equip
 | `categories` | string[] | no* | Filter by category — returns all matching devices. Valid: `heating`, `security`, `energy`, `light`, `opening`, `automatism`, `multimedia`, `default` |
 | `room_ids` | int[] | no* | Filter by room — returns all devices in the given rooms. |
 
-*At least one of the three must be provided. Filters are cumulative (AND logic).
+*At least one of the three must be non-empty. Empty arrays and `null` are ignored. Filters are cumulative (AND logic).
 
 **Returns**: array of `{id, state}`
 
